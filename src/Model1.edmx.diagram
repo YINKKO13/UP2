@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="23d6bdcd9a4e44daa2a243ffb2cd49d5" Name="Diagram1" ZoomLevel="55">
+        <EntityTypeShape EntityType="PracticeMaterialsModel.categories" Width="1.5" PointX="0.75" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeMaterialsModel.import_issues" Width="1.5" PointX="14.25" PointY="4.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeMaterialsModel.manufacturers" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeMaterialsModel.order_items" Width="1.5" PointX="5.25" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeMaterialsModel.order_statuses" Width="1.5" PointX="5.875" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeMaterialsModel.orders" Width="1.5" PointX="8.625" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeMaterialsModel.pickup_points" Width="1.5" PointX="6.125" PointY="9.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeMaterialsModel.products" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeMaterialsModel.roles" Width="1.5" PointX="6.375" PointY="12" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeMaterialsModel.suppliers" Width="1.5" PointX="0.75" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeMaterialsModel.units" Width="1.5" PointX="0.75" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeMaterialsModel.users" Width="1.5" PointX="9.5" PointY="10.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeMaterialsModel.v_orders" Width="1.5" PointX="2.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeMaterialsModel.v_products" Width="1.5" PointX="16.25" PointY="0.5" IsExpanded="true" />
+        <AssociationConnector Association="PracticeMaterialsModel.FK__products__catego__619B8048" ManuallyRouted="false" />
+        <AssociationConnector Association="PracticeMaterialsModel.FK__products__manufa__60A75C0F" ManuallyRouted="false" />
+        <AssociationConnector Association="PracticeMaterialsModel.FK__order_ite__order__6FE99F9F" ManuallyRouted="false" />
+        <AssociationConnector Association="PracticeMaterialsModel.FK__order_ite__produ__70DDC3D8" ManuallyRouted="false" />
+        <AssociationConnector Association="PracticeMaterialsModel.FK__orders__status_i__6D0D32F4" ManuallyRouted="false" />
+        <AssociationConnector Association="PracticeMaterialsModel.FK__orders__pickup_i__6B24EA82" ManuallyRouted="false" />
+        <AssociationConnector Association="PracticeMaterialsModel.FK__orders__user_id__6C190EBB" ManuallyRouted="false" />
+        <AssociationConnector Association="PracticeMaterialsModel.FK__products__suppli__5FB337D6" ManuallyRouted="false" />
+        <AssociationConnector Association="PracticeMaterialsModel.FK__products__unit_i__5DCAEF64" ManuallyRouted="false" />
+        <AssociationConnector Association="PracticeMaterialsModel.FK__users__role_id__4E88ABD4" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

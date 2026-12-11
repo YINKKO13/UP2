@@ -1,0 +1,364 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="PracticeMaterialsModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="categories">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" />
+    <Property Name="name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="products" Relationship="Self.FK__products__catego__619B8048" FromRole="categories" ToRole="products" />
+  </EntityType>
+  <EntityType Name="import_issues">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" />
+    <Property Name="source" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="details" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" Nullable="false" />
+  </EntityType>
+  <EntityType Name="manufacturers">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" />
+    <Property Name="name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="products" Relationship="Self.FK__products__manufa__60A75C0F" FromRole="manufacturers" ToRole="products" />
+  </EntityType>
+  <EntityType Name="order_items">
+    <Key>
+      <PropertyRef Name="order_id" />
+      <PropertyRef Name="product_id" />
+    </Key>
+    <Property Name="order_id" Type="Int32" Nullable="false" />
+    <Property Name="product_id" Type="Int32" Nullable="false" />
+    <Property Name="quantity" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="orders" Relationship="Self.FK__order_ite__order__6FE99F9F" FromRole="order_items" ToRole="orders" />
+    <NavigationProperty Name="products" Relationship="Self.FK__order_ite__produ__70DDC3D8" FromRole="order_items" ToRole="products" />
+  </EntityType>
+  <EntityType Name="order_statuses">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" />
+    <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="orders" Relationship="Self.FK__orders__status_i__6D0D32F4" FromRole="order_statuses" ToRole="orders" />
+  </EntityType>
+  <EntityType Name="orders">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" />
+    <Property Name="order_date" Type="DateTime" Precision="0" />
+    <Property Name="delivery_date" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="pickup_id" Type="Int32" Nullable="false" />
+    <Property Name="user_id" Type="Int32" Nullable="false" />
+    <Property Name="pickup_code" Type="Int32" Nullable="false" />
+    <Property Name="status_id" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="order_items" Relationship="Self.FK__order_ite__order__6FE99F9F" FromRole="orders" ToRole="order_items" />
+    <NavigationProperty Name="order_statuses" Relationship="Self.FK__orders__status_i__6D0D32F4" FromRole="orders" ToRole="order_statuses" />
+    <NavigationProperty Name="pickup_points" Relationship="Self.FK__orders__pickup_i__6B24EA82" FromRole="orders" ToRole="pickup_points" />
+    <NavigationProperty Name="users" Relationship="Self.FK__orders__user_id__6C190EBB" FromRole="orders" ToRole="users" />
+  </EntityType>
+  <EntityType Name="pickup_points">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" />
+    <Property Name="address" Type="String" MaxLength="300" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="orders" Relationship="Self.FK__orders__pickup_i__6B24EA82" FromRole="pickup_points" ToRole="orders" />
+  </EntityType>
+  <EntityType Name="products">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" />
+    <Property Name="article" Type="String" MaxLength="40" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="name" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="unit_id" Type="Int32" Nullable="false" />
+    <Property Name="price" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+    <Property Name="supplier_id" Type="Int32" Nullable="false" />
+    <Property Name="manufacturer_id" Type="Int32" Nullable="false" />
+    <Property Name="category_id" Type="Int32" Nullable="false" />
+    <Property Name="discount" Type="Decimal" Precision="5" Scale="2" Nullable="false" />
+    <Property Name="stock" Type="Int32" Nullable="false" />
+    <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="photo" Type="String" MaxLength="260" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="categories" Relationship="Self.FK__products__catego__619B8048" FromRole="products" ToRole="categories" />
+    <NavigationProperty Name="manufacturers" Relationship="Self.FK__products__manufa__60A75C0F" FromRole="products" ToRole="manufacturers" />
+    <NavigationProperty Name="order_items" Relationship="Self.FK__order_ite__produ__70DDC3D8" FromRole="products" ToRole="order_items" />
+    <NavigationProperty Name="suppliers" Relationship="Self.FK__products__suppli__5FB337D6" FromRole="products" ToRole="suppliers" />
+    <NavigationProperty Name="units" Relationship="Self.FK__products__unit_i__5DCAEF64" FromRole="products" ToRole="units" />
+  </EntityType>
+  <EntityType Name="roles">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" />
+    <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="users" Relationship="Self.FK__users__role_id__4E88ABD4" FromRole="roles" ToRole="users" />
+  </EntityType>
+  <EntityType Name="suppliers">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" />
+    <Property Name="name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="products" Relationship="Self.FK__products__suppli__5FB337D6" FromRole="suppliers" ToRole="products" />
+  </EntityType>
+  <EntityType Name="units">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" />
+    <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="products" Relationship="Self.FK__products__unit_i__5DCAEF64" FromRole="units" ToRole="products" />
+  </EntityType>
+  <EntityType Name="users">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" />
+    <Property Name="role_id" Type="Int32" Nullable="false" />
+    <Property Name="full_name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="login" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="password_hash" Type="String" MaxLength="64" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="orders" Relationship="Self.FK__orders__user_id__6C190EBB" FromRole="users" ToRole="orders" />
+    <NavigationProperty Name="roles" Relationship="Self.FK__users__role_id__4E88ABD4" FromRole="users" ToRole="roles" />
+  </EntityType>
+  <EntityType Name="v_orders">
+    <Key>
+      <PropertyRef Name="id" />
+      <PropertyRef Name="delivery_date" />
+      <PropertyRef Name="pickup_id" />
+      <PropertyRef Name="user_id" />
+      <PropertyRef Name="pickup_code" />
+      <PropertyRef Name="status_id" />
+      <PropertyRef Name="address" />
+      <PropertyRef Name="full_name" />
+      <PropertyRef Name="status" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" />
+    <Property Name="order_date" Type="DateTime" Precision="0" />
+    <Property Name="delivery_date" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="pickup_id" Type="Int32" Nullable="false" />
+    <Property Name="user_id" Type="Int32" Nullable="false" />
+    <Property Name="pickup_code" Type="Int32" Nullable="false" />
+    <Property Name="status_id" Type="Int32" Nullable="false" />
+    <Property Name="address" Type="String" MaxLength="300" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="full_name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="status" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+  </EntityType>
+  <EntityType Name="v_products">
+    <Key>
+      <PropertyRef Name="id" />
+      <PropertyRef Name="article" />
+      <PropertyRef Name="name" />
+      <PropertyRef Name="unit_id" />
+      <PropertyRef Name="price" />
+      <PropertyRef Name="supplier_id" />
+      <PropertyRef Name="manufacturer_id" />
+      <PropertyRef Name="category_id" />
+      <PropertyRef Name="discount" />
+      <PropertyRef Name="stock" />
+      <PropertyRef Name="description" />
+      <PropertyRef Name="category" />
+      <PropertyRef Name="supplier" />
+      <PropertyRef Name="manufacturer" />
+      <PropertyRef Name="unit" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" />
+    <Property Name="article" Type="String" MaxLength="40" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="name" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="unit_id" Type="Int32" Nullable="false" />
+    <Property Name="price" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+    <Property Name="supplier_id" Type="Int32" Nullable="false" />
+    <Property Name="manufacturer_id" Type="Int32" Nullable="false" />
+    <Property Name="category_id" Type="Int32" Nullable="false" />
+    <Property Name="discount" Type="Decimal" Precision="5" Scale="2" Nullable="false" />
+    <Property Name="stock" Type="Int32" Nullable="false" />
+    <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="photo" Type="String" MaxLength="260" FixedLength="false" Unicode="true" />
+    <Property Name="category" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="supplier" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="manufacturer" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="unit" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+  </EntityType>
+  <Association Name="FK__products__catego__619B8048">
+    <End Role="categories" Type="Self.categories" Multiplicity="1" />
+    <End Role="products" Type="Self.products" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="categories">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="products">
+        <PropertyRef Name="category_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__products__manufa__60A75C0F">
+    <End Role="manufacturers" Type="Self.manufacturers" Multiplicity="1" />
+    <End Role="products" Type="Self.products" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="manufacturers">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="products">
+        <PropertyRef Name="manufacturer_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__order_ite__order__6FE99F9F">
+    <End Role="orders" Type="Self.orders" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="order_items" Type="Self.order_items" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="orders">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="order_items">
+        <PropertyRef Name="order_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__order_ite__produ__70DDC3D8">
+    <End Role="products" Type="Self.products" Multiplicity="1" />
+    <End Role="order_items" Type="Self.order_items" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="products">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="order_items">
+        <PropertyRef Name="product_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__orders__status_i__6D0D32F4">
+    <End Role="order_statuses" Type="Self.order_statuses" Multiplicity="1" />
+    <End Role="orders" Type="Self.orders" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="order_statuses">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="orders">
+        <PropertyRef Name="status_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__orders__pickup_i__6B24EA82">
+    <End Role="pickup_points" Type="Self.pickup_points" Multiplicity="1" />
+    <End Role="orders" Type="Self.orders" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="pickup_points">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="orders">
+        <PropertyRef Name="pickup_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__orders__user_id__6C190EBB">
+    <End Role="users" Type="Self.users" Multiplicity="1" />
+    <End Role="orders" Type="Self.orders" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="users">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="orders">
+        <PropertyRef Name="user_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__products__suppli__5FB337D6">
+    <End Role="suppliers" Type="Self.suppliers" Multiplicity="1" />
+    <End Role="products" Type="Self.products" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="suppliers">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="products">
+        <PropertyRef Name="supplier_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__products__unit_i__5DCAEF64">
+    <End Role="units" Type="Self.units" Multiplicity="1" />
+    <End Role="products" Type="Self.products" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="units">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="products">
+        <PropertyRef Name="unit_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__users__role_id__4E88ABD4">
+    <End Role="roles" Type="Self.roles" Multiplicity="1" />
+    <End Role="users" Type="Self.users" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="roles">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="users">
+        <PropertyRef Name="role_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="PracticeMaterialsEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="categories" EntityType="Self.categories" />
+    <EntitySet Name="import_issues" EntityType="Self.import_issues" />
+    <EntitySet Name="manufacturers" EntityType="Self.manufacturers" />
+    <EntitySet Name="order_items" EntityType="Self.order_items" />
+    <EntitySet Name="order_statuses" EntityType="Self.order_statuses" />
+    <EntitySet Name="orders" EntityType="Self.orders" />
+    <EntitySet Name="pickup_points" EntityType="Self.pickup_points" />
+    <EntitySet Name="products" EntityType="Self.products" />
+    <EntitySet Name="roles" EntityType="Self.roles" />
+    <EntitySet Name="suppliers" EntityType="Self.suppliers" />
+    <EntitySet Name="units" EntityType="Self.units" />
+    <EntitySet Name="users" EntityType="Self.users" />
+    <EntitySet Name="v_orders" EntityType="Self.v_orders" />
+    <EntitySet Name="v_products" EntityType="Self.v_products" />
+    <AssociationSet Name="FK__products__catego__619B8048" Association="Self.FK__products__catego__619B8048">
+      <End Role="categories" EntitySet="categories" />
+      <End Role="products" EntitySet="products" />
+    </AssociationSet>
+    <AssociationSet Name="FK__products__manufa__60A75C0F" Association="Self.FK__products__manufa__60A75C0F">
+      <End Role="manufacturers" EntitySet="manufacturers" />
+      <End Role="products" EntitySet="products" />
+    </AssociationSet>
+    <AssociationSet Name="FK__order_ite__order__6FE99F9F" Association="Self.FK__order_ite__order__6FE99F9F">
+      <End Role="orders" EntitySet="orders" />
+      <End Role="order_items" EntitySet="order_items" />
+    </AssociationSet>
+    <AssociationSet Name="FK__order_ite__produ__70DDC3D8" Association="Self.FK__order_ite__produ__70DDC3D8">
+      <End Role="products" EntitySet="products" />
+      <End Role="order_items" EntitySet="order_items" />
+    </AssociationSet>
+    <AssociationSet Name="FK__orders__status_i__6D0D32F4" Association="Self.FK__orders__status_i__6D0D32F4">
+      <End Role="order_statuses" EntitySet="order_statuses" />
+      <End Role="orders" EntitySet="orders" />
+    </AssociationSet>
+    <AssociationSet Name="FK__orders__pickup_i__6B24EA82" Association="Self.FK__orders__pickup_i__6B24EA82">
+      <End Role="pickup_points" EntitySet="pickup_points" />
+      <End Role="orders" EntitySet="orders" />
+    </AssociationSet>
+    <AssociationSet Name="FK__orders__user_id__6C190EBB" Association="Self.FK__orders__user_id__6C190EBB">
+      <End Role="users" EntitySet="users" />
+      <End Role="orders" EntitySet="orders" />
+    </AssociationSet>
+    <AssociationSet Name="FK__products__suppli__5FB337D6" Association="Self.FK__products__suppli__5FB337D6">
+      <End Role="suppliers" EntitySet="suppliers" />
+      <End Role="products" EntitySet="products" />
+    </AssociationSet>
+    <AssociationSet Name="FK__products__unit_i__5DCAEF64" Association="Self.FK__products__unit_i__5DCAEF64">
+      <End Role="units" EntitySet="units" />
+      <End Role="products" EntitySet="products" />
+    </AssociationSet>
+    <AssociationSet Name="FK__users__role_id__4E88ABD4" Association="Self.FK__users__role_id__4E88ABD4">
+      <End Role="roles" EntitySet="roles" />
+      <End Role="users" EntitySet="users" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
