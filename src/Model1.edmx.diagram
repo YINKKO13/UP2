@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="436eb938ee3d4ecf934a24ff6864f36d" Name="Diagram1" ZoomLevel="41">
+        <EntityTypeShape EntityType="PracticeBicyclesModel.categories" Width="1.5" PointX="0.75" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeBicyclesModel.import_issues" Width="1.5" PointX="17.625" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeBicyclesModel.manufacturers" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeBicyclesModel.order_items" Width="1.5" PointX="5.25" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeBicyclesModel.order_statuses" Width="1.5" PointX="3.75" PointY="12" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeBicyclesModel.orders" Width="1.5" PointX="7.5" PointY="10.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeBicyclesModel.pickup_points" Width="1.5" PointX="4.375" PointY="14.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeBicyclesModel.products" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeBicyclesModel.roles" Width="1.5" PointX="1.125" PointY="16.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeBicyclesModel.suppliers" Width="1.5" PointX="0.75" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeBicyclesModel.units" Width="1.5" PointX="0.75" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeBicyclesModel.users" Width="1.5" PointX="8.5" PointY="15.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeBicyclesModel.v_orders" Width="1.5" PointX="2.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PracticeBicyclesModel.v_products" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
+        <AssociationConnector Association="PracticeBicyclesModel.FK__products__catego__619B8048" ManuallyRouted="false" />
+        <AssociationConnector Association="PracticeBicyclesModel.FK__products__manufa__60A75C0F" ManuallyRouted="false" />
+        <AssociationConnector Association="PracticeBicyclesModel.FK__order_ite__order__6FE99F9F" ManuallyRouted="false" />
+        <AssociationConnector Association="PracticeBicyclesModel.FK__order_ite__produ__70DDC3D8" ManuallyRouted="false" />
+        <AssociationConnector Association="PracticeBicyclesModel.FK__orders__status_i__6D0D32F4" ManuallyRouted="false" />
+        <AssociationConnector Association="PracticeBicyclesModel.FK__orders__pickup_i__6B24EA82" ManuallyRouted="false" />
+        <AssociationConnector Association="PracticeBicyclesModel.FK__orders__user_id__6C190EBB" ManuallyRouted="false" />
+        <AssociationConnector Association="PracticeBicyclesModel.FK__products__suppli__5FB337D6" ManuallyRouted="false" />
+        <AssociationConnector Association="PracticeBicyclesModel.FK__products__unit_i__5DCAEF64" ManuallyRouted="false" />
+        <AssociationConnector Association="PracticeBicyclesModel.FK__users__role_id__4E88ABD4" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
