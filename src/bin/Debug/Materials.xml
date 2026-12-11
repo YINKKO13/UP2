@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Materials</name>
+    </assembly>
+    <members>
+        <member name="T:Practice.App">
+            <summary>Точка входа WPF-приложения.</summary>
+            <summary>
+            App
+            </summary>
+        </member>
+        <member name="M:Practice.App.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="M:Practice.App.Main">
+            <summary>
+            Application Entry Point.
+            </summary>
+        </member>
+        <member name="T:Practice.Database">
+            <summary>Доступ к SQL Server, параметризованные запросы и транзакции.</summary>
+        </member>
+        <member name="M:Practice.Database.Open">
+            <summary>Открывает EntityConnection по EDMX-модели и строке StoreEntities в App.config.</summary>
+        </member>
+        <member name="M:Practice.Database.BeginTransaction(System.Data.EntityClient.EntityConnection,System.Data.IsolationLevel)">
+            <summary>Открывает транзакцию на SQL-соединении модели EDMX (EF 5).</summary>
+            <param name="connection">Открытое соединение EntityClient.</param>
+            <param name="isolationLevel">Уровень изоляции SQL-транзакции.</param>
+            <returns>Транзакция, общая для всех команд операции.</returns>
+        </member>
+        <member name="M:Practice.Database.Command(System.Data.EntityClient.EntityConnection,System.String,System.Data.SqlClient.SqlTransaction,System.Object[])">
+            <summary>Создаёт параметризованную команду SQL Server на соединении EDMX.</summary>
+        </member>
+        <member name="M:Practice.Database.Query(System.String,System.Object[])">
+            <summary>Загружает результат запроса в независимую таблицу.</summary>
+            <param name="sql">Текст запроса с параметрами @p0, @p1 и т.д.</param>
+            <param name="values">Значения параметров.</param>
+            <returns>Таблица результата.</returns>
+        </member>
+        <member name="M:Practice.Database.NextId(System.Data.EntityClient.EntityConnection,System.Data.SqlClient.SqlTransaction,System.String)">
+            <summary>Вычисляет идентификатор MAX(id)+1 в транзакции с блокировкой диапазона.</summary>
+        </member>
+        <member name="M:Practice.Database.Authenticate(System.String,System.String)">
+            <summary>Проверяет логин и хеш пароля из учебного набора данных.</summary>
+            <remarks>SHA-256 без соли используется только для учебного примера; в промышленной системе необходим KDF с солью.</remarks>
+        </member>
+        <member name="T:Practice.StoreWindow">
+            <summary>Единое окно входа, каталога и заказов; права проверяются перед изменением данных.</summary>
+        </member>
+        <member name="M:Practice.StoreWindow.LoadImage(System.String)">
+            <summary>Читает изображение без удержания файлового дескриптора, подставляя заглушку при ошибке.</summary>
+        </member>
+        <member name="M:Practice.StoreWindow.Guard(System.Action)">
+            <summary>Отображает исключения в понятном диалоге и выводит подробности в отладчик.</summary>
+        </member>
+        <member name="M:Practice.StoreWindow.RenderProducts">
+            <summary>Совместно применяет текстовый поиск, фильтр и сортировку без отдельной кнопки.</summary>
+        </member>
+        <member name="M:Practice.StoreWindow.EditProduct(System.Data.DataRow)">
+            <summary>Открывает единственный модальный редактор товара и сохраняет изменения атомарно.</summary>
+        </member>
+        <member name="M:Practice.StoreWindow.SavePhoto(System.String)">
+            <summary>Пропорционально уменьшает изображение до 300×200 пикселей и сохраняет уникальный PNG.</summary>
+        </member>
+        <member name="M:Practice.StoreWindow.EditOrder(System.Data.DataRow)">
+            <summary>Обновляет заказ и его позиции в общей транзакции.</summary>
+        </member>
+    </members>
+</doc>
